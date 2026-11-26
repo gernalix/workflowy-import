@@ -2,7 +2,7 @@ schema_version: c2.project-capsule.v1
 identity:
   project_id: 94
   slug: workflowy-import
-  repository_id: R0094
+  repository_id: R0110
 scope:
   purpose: Back up Workflowy list-all data, import nodes to SQLite for Datasette,
     and publish a compact Calendar-day feed.
@@ -12,10 +12,12 @@ scope:
   - Historical C2/C3 are frozen references; no dispatch or lifecycle writes. MegaVault
     owns cross-project identity and inventory.
 repository:
-  canonical_workdir: /opt/workflowy_import
-  branch_policy: Canonical source is https://github.com/gernalix/workflowy-import
-    on main; develop on an isolated repo-task branch and integrate through its protected
-    PR path. Never edit or deploy directly to the Oracle runtime checkout.
+  canonical_workdir: /home/daniele/projects/workflowy-import
+  branch_policy: >-
+    Canonical source is https://github.com/gernalix/workflowy-import on main.
+    Develop in an isolated repo-task worktree and integrate through local Fedora checks
+    and ordinary Git publication. Oracle R0094 is the separately registered deployment.
+    Source verification leaves that runtime checkout untouched.
 architecture:
   summary: workflowy_job.py fetches Workflowy list-all JSON, writes timestamped and
     latest backups, upserts nodes and import-run records to SQLite, materializes Calendar
