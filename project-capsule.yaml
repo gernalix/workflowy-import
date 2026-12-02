@@ -193,7 +193,7 @@ references:
   megavault: /home/daniele/MegaVault/megavault.sqlite
   c2: Historical-only format reference; no runtime or lifecycle dependency.
 freshness:
-  reviewed_commit: 21538c262a2d5ac46294db9a4861d086ddc296ba
+  reviewed_commit: fe5ecf12336cb1a28986f48838f419fbda2b630e
   watch_paths:
   - workflowy_job.py
   - workflowy_days.py
@@ -215,6 +215,8 @@ validation_hooks:
   cwd: .
   safe: true
 change_verification:
+- paths: ["docs/AGENT_RUNBOOK.md"]
+  commands: [test_targeted]
 - paths:
   - project-capsule.yaml
   - AGENTS.md
